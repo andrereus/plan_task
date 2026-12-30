@@ -41,6 +41,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
             // Using separated ListView to add Dividers between tasks
             // See separatorBuilder below
             child: ListView.separated(
+              // Keep the last task clear of the FloatingActionButton
+              padding: const EdgeInsets.only(bottom: 80),
               itemCount: tasks.length,
               itemBuilder: (context, index) {
                 return ListTile(

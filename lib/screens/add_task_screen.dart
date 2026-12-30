@@ -28,7 +28,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
         title: const Text("Add Task"),
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
       ),
-      body: Column(
+      // Scrollable, so the button stays reachable when the keyboard is open
+      body: ListView(
         children: [
           Container(
             margin: const EdgeInsets.all(12),
@@ -61,8 +62,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
               ),
               onPressed: () {
-                // Making sure TextField is not empty
-                if (_controller.text.isEmpty) {
+                // Making sure TextField is not empty (or only whitespace)
+                final title = _controller.text.trim();
+                if (title.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Title is empty!'),
@@ -71,7 +73,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   );
                 } else {
                   Provider.of<TaskListProvider>(context, listen: false)
-                      .addTask(_controller.text);
+                      .addTask(title);
                   _controller.clear();
                   Navigator.pop(context);
                 }
